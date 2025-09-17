@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocacional Dinâmico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos Gerais */
+        :root {
+            --primary-color: #00C0A3; /* Verde Água Principal */
+            --secondary-color: #176E5B; /* Verde Escuro de Destaque */
+            --background-dark: #0F1A28; /* Azul Escuro Fundo */
+            --background-light: #1A273A; /* Azul Escuro Fundo Claro */
+            --text-color: #E2E8F0; /* Cinza Claro para o Texto */
+            --highlight-color: #5EEAD4; /* Azul Claro para Destaques */
+            --box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            --selected-bg: #1A273A; /* Fundo de seleção */
+            --selected-border: #00C0A3; /* Borda de seleção */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, var(--background-dark) 0%, #0D141F 100%);
+            overflow: hidden;
+            /* Personaliza o cursor do mouse */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23FFFFFF" d="M10,0L10,20 M0,10L20,10 M5,5L15,15 M5,15L15,5" stroke="%235EEAD4" stroke-width="1.5"/></svg>'), auto;
+        }
+
+        /* Criando as estrelas */
+        .stars, .twinkling, .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stars {
+            background: #000 url(http://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+            z-index: 0;
+            opacity: 0.7;
+        }
+        .twinkling {
+            background: transparent url(http://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+            z-index: 1;
+            animation: move-twink-back 200s linear infinite;
+        }
+        .clouds {
+            background: transparent url(http://www.script-tutorials.com/demos/360/images/clouds3.png) repeat top center;
+            z-index: 2;
+            opacity: 0.5;
+            animation: move-clouds-back 200s linear infinite;
+        }
+
+        @keyframes move-twink-back {
+            from { background-position: 0 0; }
+            to { background-position: -10000px 5000px; }
+        }
+
+        @keyframes move-clouds-back {
+            from { background-position: 0 0; }
+            to { background-position: 10000px 0; }
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 700px;
+            width: 100%;
+            padding: 30px 50px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--box-shadow);
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Títulos */
+        h1, h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        /* Barra de Progresso */
+        .progress-bar-container {
+            width: 100%;
+            background-color: var(--background-light);
+            border-radius: 50px;
+            margin: 25px 0;
+            height: 12px;
+            overflow: hidden;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 50px;
+            transition: width 0.4s ease-in-out;
+        }
+        
+        /* Contêiner dos blocos (perguntas e jogo) */
+        #content-container {
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        /* Blocos de Conteúdo (Perguntas e Jogo) e Animação */
+        .content-block {
+            padding: 15px;
+            position: absolute;
+            width: 100%;
+            box-sizing: border-box;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .content-block.future {
+             transform: translateX(50px);
+        }
+        .content-block.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        .content-block.past {
+            transform: translateX(-50px);
+        }
+
+        .content-block p {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 0;
+            color: var(--text-color);
+        }
+
+        /* Opções de Resposta e Feedback Visual */
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            padding: 18px;
+            border-radius: 10px;
+            border: 2px solid var(--background-light);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s;
+        }
+        .options label:hover {
+            background-color: var(--selected-bg);
+            border-color: var(--selected-border);
+        }
+        .options label.selected {
+            background-color: var(--selected-bg);
+            border-color: var(--selected-border);
+            font-weight: 600;
+            transform: translateY(-2px);
+        }
+        .options input[type="radio"] {
+            display: none;
+        }
+
+        /* Botões */
+        .button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: all 0.6s ease-in-out;
+            border-radius: 50%;
+            z-index: -1;
+            transform: translate(-50%, -50%) scale(0);
+        }
+        
+        .button:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Botão "Anterior" */
+        #prev-btn {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin-left: 10px;
+        }
+        #prev-btn:hover {
+            background-color: #115c4d;
+        }
+        #prev-btn:disabled {
+            background-color: #4A5668;
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Ocultar elementos */
+        .hidden { display: none; }
+
+        /* Área de Resultados com Animação */
+        #results-container ol {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+        }
+        #results-container li {
+            font-size: 1.2em;
+            padding: 12px;
+            border-bottom: 1px solid var(--background-light);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        #results-container li.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #results-container li strong { color: var(--primary-color); }
+
+        /* Estilos do novo Jogo "Decifrador de Algoritmos" */
+        .game-block {
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-sequence {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .game-icon {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            transition: opacity 0.3s ease-in-out;
+            transform: scale(1);
+            animation: pulse 1s infinite alternate;
+        }
+        
+        .game-icon.active-pulse {
+            animation: pulse 1s infinite alternate;
+        }
+
+        .game-icon.hidden-icon {
+            opacity: 0;
+            animation: none;
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .game-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-color);
+            background-color: var(--background-light);
+            color: var(--text-color);
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .game-button.correct {
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 20px 10px var(--highlight-color);
+        }
+        .game-button.wrong {
+            border-color: #EF4444;
+            box-shadow: 0 0 20px 10px #EF4444;
+        }
+        
+        /* Estilos do Menu Inicial */
+        #start-menu {
+            text-align: center;
+            padding: 40px;
+        }
+        #start-menu h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        #start-menu p {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        #start-menu .start-btn {
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        #start-menu .start-btn:hover {
+            background-color: #00B392;
+        }
+        #start-menu .start-btn:active {
+            transform: translateY(2px);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="clouds"></div>
+
+    <div class="container">
+        
+        <div id="start-menu">
+            <h1>Bem-vindo(a) ao FETEC</h1>
+            <p>Descubra seu perfil profissional respondendo a algumas perguntas e superando um desafio!</p>
+            <button id="start-btn" class="start-btn button">Iniciar Teste</button>
+        </div>
+        
+        <div id="test-area" class="hidden">
+            <h1>Teste Vocacional Dinâmico</h1>
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="content-container">
+            </div>
+
+            <div id="navigation-buttons">
+                <button id="prev-btn" class="button">Anterior</button>
+            </div>
+        </div>
+
+        <div id="results-container" class="hidden">
+            <h2>Seu Resultado</h2>
+            <ol id="results-list"></ol>
+            <p><strong>Lembre-se:</strong> este é um guia para reflexão, não um diagnóstico definitivo!</p>
+        </div>
+    </div>
+
+    <script>
+        // --- DADOS DO TESTE (Perguntas) ---
+        const questions = [
+            { text: "Em um projeto de grupo, qual papel você naturalmente assume?", options: { a: "O líder, que organiza as tarefas e garante que os prazos sejam cumpridos.", b: "O solucionador de problemas, que encontra falhas e cria soluções lógicas.", c: "O comunicador, que garante que todos estejam na mesma página e resolve conflitos.", d: "O pesquisador, que busca as informações e regras necessárias para o projeto." } },
+            { text: "Que tipo de problema você mais gostaria de resolver?", options: { a: "Otimizar a rota de entrega de uma frota de caminhões para economizar tempo e combustível.", b: "Criar um aplicativo do zero para resolver uma necessidade do dia a dia.", c: "Desenvolver uma campanha criativa para lançar um novo produto no mercado.", d: "Garantir que um ambiente de trabalho tenha todos os equipamentos de segurança para evitar acidentes." } },
+            { text: "O que mais te incomoda?", options: { a: "Ineficiência e desperdício de recursos.", b: "Um sistema ou site que não funciona como deveria.", c: "Pessoas se sentindo desvalorizadas ou desmotivadas no trabalho.", d: "Injustiça e o desrespeito às leis." } },
+            { text: "Ao planejar uma viagem internacional, o que te deixa mais animado(a)?", options: { a: "Negociar os melhores preços em hotéis e passeios.", b: "Aprender sobre as leis de alfândega e os documentos necessários.", c: "Conhecer novas culturas, idiomas e formas de fazer negócios.", d: "Criar o roteiro logístico perfeito: voos, conexões e transporte local." } },
+            { text: "Qual destes ambientes de trabalho parece mais atraente?", options: { a: "Um escritório dinâmico, focado em metas e resultados financeiros.", b: "Um laboratório de informática ou uma sala de desenvolvimento, com foco e silêncio.", c: "Um ambiente onde eu possa cuidar e interagir diretamente com pessoas, oferecendo apoio.", d: "Uma agência de publicidade, cheia de ideias criativas e discussões." } },
+            { text: "Se você descobrisse uma falha de segurança em um site de compras, o que você faria?", options: { a: "Tentaria entender a lógica por trás da falha para poder corrigi-la.", b: "Alertaria a empresa sobre o risco e sugeriria medidas de proteção.", c: "Pensaria em como a empresa poderia comunicar isso aos clientes de forma transparente.", d: "Verificaria quais leis de proteção de dados foram violadas." } },
+            { text: "Você se considera uma pessoa que:", options: { a: "Gosta de seguir regras e procedimentos bem definidos.", b: "Prefere ter empatia, paciência e ouvir as histórias dos outros.", c: "Tem facilidade para convencer os outros sobre uma ideia ou produto.", d: "É muito organizada com processos, planilhas e cronogramas." } },
+            { text: "Qual tarefa te daria mais satisfação?", options: { a: "Desenvolver um novo website interativo para uma empresa.", b: "Mediar uma disputa contratual entre duas partes.", c: "Organizar um grande evento, gerenciando fornecedores, orçamento e equipe.", d: "Cuidar da saúde e bem-estar de uma pessoa que precisa de ajuda." } },
+            { text: "O que você prefere?", options: { a: "Lidar com números, estratégias e planejamento de longo prazo.", b: "Lidar com pessoas, entendendo suas necessidades e motivações.", c: "Lidar com códigos, linguagens de programação e lógica.", d: "Lidar com produtos, estoque e cadeia de suprimentos." } },
+            { text: "Como você lida com um conflito entre colegas de equipe?", options: { a: "Intervenho para ouvir os dois lados e encontrar uma solução justa para a equipe.", b: "Analiso a situação de forma lógica para entender a raiz do problema.", c: "Foco em como o conflito está afetando a produtividade e busco uma solução prática.", d: "Verifico se alguma regra da empresa foi quebrada." } },
+            { text: "Que tipo de leitura mais te atrai?", options: { a: "Artigos sobre novas tecnologias e linguagens de programação.", b: "Notícias sobre o mercado financeiro, economia global e negociações.", c: "Livros sobre psicologia, comportamento humano e comunicação.", d: "Manuais de normas técnicas e legislação." } },
+            { text: "Em um dia livre, o que você escolheria fazer?", options: { a: "Aprender a usar um novo software ou começar um curso online de programação.", b: "Organizar seu guarda-roupa ou suas finanças de forma meticulosa.", c: "Visitar um parente mais velho ou fazer um trabalho voluntário.", d: "Criar um post ou vídeo criativo para suas redes sociais." } },
+            { text: "Para você, o sucesso de uma empresa depende principalmente de:", options: { a: "Ter os funcionários certos, felizes e bem treinados.", b: "Ter processos logísticos e de gestão extremamente eficientes.", c: "Ter uma marca forte e uma comunicação excelente com seus clientes.", d: "Estar em total conformidade com todas as leis e regulamentos." } },
+            { text: "Qual habilidade você gostaria de desenvolver?", options: { a: "Falar um novo idioma fluentemente para negociar com pessoas de outros países.", b: "A capacidade de identificar e prevenir riscos em qualquer situação.", c: "O talento de criar sistemas complexos a partir de uma ideia.", d: "A sensibilidade para cuidar de quem precisa, com paciência e carinho." } },
+            { text: "Ao ver um anúncio na TV, você costuma:", options: { a: "Analisar a estratégia usada para convencer o público.", b: "Pensar em todo o processo de produção e distribuição daquele produto.", c: "Prestar atenção se a propaganda não é enganosa ou fere alguma regra.", d: "Simplesmente mudar de canal, não me interesso por isso." } },
+            { text: "O que é mais importante para você em um trabalho?", options: { a: "Ajudar os outros e fazer a diferença na vida de alguém.", b: "Ter desafios lógicos e intelectuais constantes.", c: "A possibilidade de liderar equipes e tomar decisões estratégicas.", d: "Um ambiente seguro, estável e com regras claras." } },
+            { text: "Você precisa explicar uma ideia complexa para um grupo. Como você faz?", options: { a: "Crio uma apresentação visualmente atraente e uso uma linguagem persuasiva.", b: "Estruturo a explicação em passos lógicos, como um algoritmo.", c: "Foco nos benefícios práticos e no impacto que a ideia terá nos resultados.", d: "Realizo um treinamento formal, garantindo que todos entendam os procedimentos." } },
+            { text: "Qual das seguintes frases mais te descreve?", options: { a: "'Tudo pode ser melhorado com um bom plano.'", b: "'Prefiro ouvir a falar.'", c: "'A lei existe para ser seguida.'", d: "'A criatividade é a inteligência se divertindo.'" } },
+            { text: "Você se sente mais confortável:", options: { a: "Analisando documentos e contratos em busca de detalhes importantes.", b: "Conversando com pessoas para entender seus problemas e ajudá-las.", c: "Organizando o fluxo de materiais em um grande armazém.", d: "Criando o design e a funcionalidade de uma página da internet." } },
+            { text: "Se você pudesse criar uma lei, seria sobre:", options: { a: "Incentivos fiscais para empresas que exportam produtos brasileiros.", b: "Regras mais rígidas para a segurança e ergonomia no ambiente de trabalho.", c: "Leis de proteção e amparo mais fortes para a população idosa.", d: "Regulamentação mais clara sobre o uso de dados pessoais na internet." } },
+            { text: "O que te motiva mais?", options: { a: "Ver um código que eu escrevi funcionando perfeitamente.", b: "Fechar um grande contrato que beneficiará a empresa.", c: "Receber um sorriso de gratidão de alguém que ajudei.", d: "Ver uma equipe trabalhando em harmonia e alcançando seus objetivos." } },
+            { text: "Qual destes desafios parece mais interessante?", options: { a: "Planejar a importação de componentes eletrônicos da Ásia, lidando com fornecedores e alfândega.", b: "Realizar a integração de um novo funcionário, apresentando a cultura da empresa.", c: "Fazer uma auditoria completa para garantir que uma empresa segue as normas de segurança.", d: "Gerenciar o orçamento de um departamento, cortando custos e otimizando investimentos." } },
+            { text: "Você é bom(a) em:", options: { a: "Encontrar padrões e sequências lógicas.", b: "Perceber quando alguém não está bem e oferecer ajuda.", c: "Argumentar e defender um ponto de vista com base em regras e fatos.", d: "Ter uma visão geral do negócio e pensar em como expandi-lo." } },
+            { text: "Se um produto está parado no estoque, qual sua primeira ação?", options: { a: "Analisar os dados para entender por que não está vendendo e criar uma promoção.", b: "Verificar todo o processo de armazenagem e transporte para ver se há gargalos.", c: "Revisar o plano de negócios e a estratégia de vendas do produto.", d: "Não é minha área de preocupação." } },
+            { text: "Para aprender algo novo, você prefere:", options: { a: "Ler um livro ou um manual técnico detalhado.", b: "Colocar a mão na massa, testando e experimentando.", c: "Conversar com especialistas e ouvir as experiências deles.", d: "Assistir a um documentário ou a uma apresentação inspiradora." } }
+        ];
+
+        // --- LÓGICA DO ALGORITMO ---
+        let contentItems = [];
+        let currentItemIndex = 0;
+        const userAnswers = {};
+        const pointMapping = { 1: {'a': ['Administração'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Recursos Humanos', 'Marketing'], 'd': ['Serviços Jurídicos', 'Segurança do Trabalho']}, 2: {'a': ['Logística'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Marketing'], 'd': ['Segurança do Trabalho']}, 3: {'a': ['Logística', 'Administração'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Recursos Humanos'], 'd': ['Serviços Jurídicos']}, 4: {'a': ['Comércio Exterior'], 'b': ['Serviços Jurídicos'], 'c': ['Comércio Exterior', 'Marketing'], 'd': ['Logística']}, 5: {'a': ['Administração'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Cuidador de Idoso'], 'd': ['Marketing']}, 6: {'a': ['Desenvolvimento de Sistemas'], 'b': ['Segurança do Trabalho'], 'c': ['Marketing', 'Recursos Humanos'], 'd': ['Serviços Jurídicos']}, 7: {'a': ['Serviços Jurídicos', 'Segurança do Trabalho'], 'b': ['Cuidador de Idoso', 'Recursos Humanos'], 'c': ['Marketing'], 'd': ['Logística', 'Administração']}, 8: {'a': ['Informática Para Internet'], 'b': ['Serviços Jurídicos'], 'c': ['Administração'], 'd': ['Cuidador de Idoso']}, 9: {'a': ['Administração'], 'b': ['Recursos Humanos', 'Cuidador de Idoso'], 'c': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'd': ['Logística']}, 10: {'a': ['Recursos Humanos'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Administração'], 'd': ['Serviços Jurídicos']}, 11: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Comércio Exterior', 'Administração'], 'c': ['Recursos Humanos', 'Marketing'], 'd': ['Serviços Jurídicos', 'Segurança do Trabalho']}, 12: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Logística', 'Administração'], 'c': ['Cuidador de Idoso'], 'd': ['Marketing']}, 13: {'a': ['Recursos Humanos'], 'b': ['Logística'], 'c': ['Marketing'], 'd': ['Serviços Jurídicos']}, 14: {'a': ['Comércio Exterior'], 'b': ['Segurança do Trabalho'], 'c': ['Desenvolvimento de Sistemas'], 'd': ['Cuidador de Idoso']}, 15: {'a': ['Marketing'], 'b': ['Logística'], 'c': ['Serviços Jurídicos'], 'd': []}, 16: {'a': ['Cuidador de Idoso', 'Recursos Humanos'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Administração'], 'd': ['Segurança do Trabalho']}, 17: {'a': ['Marketing'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Administração', 'Logística'], 'd': ['Segurança do Trabalho', 'Recursos Humanos']}, 18: {'a': ['Administração', 'Logística'], 'b': ['Cuidador de Idoso'], 'c': ['Serviços Jurídicos'], 'd': ['Marketing']}, 19: {'a': ['Serviços Jurídicos'], 'b': ['Recursos Humanos', 'Cuidador de Idoso'], 'c': ['Logística'], 'd': ['Informática Para Internet']}, 20: {'a': ['Comércio Exterior'], 'b': ['Segurança do Trabalho'], 'c': ['Cuidador de Idoso'], 'd': ['Serviços Jurídicos', 'Informática Para Internet']}, 21: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Administração', 'Comércio Exterior'], 'c': ['Cuidador de Idoso'], 'd': ['Recursos Humanos']}, 22: {'a': ['Comércio Exterior'], 'b': ['Recursos Humanos'], 'c': ['Segurança do Trabalho'], 'd': ['Administração']}, 23: {'a': ['Desenvolvimento de Sistemas'], 'b': ['Cuidador de Idoso', 'Recursos Humanos'], 'c': ['Serviços Jurídicos'], 'd': ['Administração', 'Comércio Exterior']}, 24: {'a': ['Marketing'], 'b': ['Logística'], 'c': ['Administração'], 'd': []}, 25: {'a': ['Serviços Jurídicos', 'Segurança do Trabalho'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Recursos Humanos', 'Comércio Exterior'], 'd': ['Marketing']} };
+        const maxPoints = { "Administração": 12, "Desenvolvimento de Sistemas": 11, "Serviços Jurídicos": 12, "Comércio Exterior": 8, "Cuidador de Idoso": 9, "Marketing": 11, "Informática Para Internet": 9, "Logística": 9, "Segurança do Trabalho": 9, "Recursos Humanos": 11 };
+
+        // Variáveis do Jogo
+        let gameSequence = [];
+        let playerSequence = [];
+        let isPlayerTurn = false;
+        let isGameComplete = false;
+        let gameBlockIndex = -1;
+        
+        const contentContainer = document.getElementById('content-container');
+        const startMenu = document.getElementById('start-menu');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const testArea = document.getElementById('test-area');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsList = document.getElementById('results-list');
+        const gameIcons = ['fa-solid fa-satellite', 'fa-solid fa-earth-americas', 'fa-solid fa-meteor', 'fa-solid fa-bolt', 'fa-solid fa-star'];
+
+        // --- Funções Principais do Teste ---
+        function generateContent() {
+            contentItems = [];
+            let questionNumber = 1;
+            for (let i = 0; i < questions.length; i++) {
+                contentItems.push({
+                    type: 'question',
+                    data: questions[i],
+                    questionNumber: questionNumber
+                });
+                questionNumber++;
+                if (i < questions.length - 1 && (i + 1) % 5 === 0) {
+                    contentItems.push({
+                        type: 'game',
+                        index: i
+                    });
+                }
+            }
+        }
+
+        function renderContent() {
+            let contentHTML = '';
+            contentItems.forEach((item, index) => {
+                if (item.type === 'question') {
+                    contentHTML += `
+                        <div class="content-block question-block" id="block-${index}">
+                            <p>${item.questionNumber}. ${item.data.text}</p>
+                            <div class="options">
+                                ${Object.keys(item.data.options).map(optionKey => `
+                                    <label for="q${item.questionNumber}-${optionKey}">
+                                        <input type="radio" id="q${item.questionNumber}-${optionKey}" name="q${item.questionNumber}" value="${optionKey}" onchange="handleAnswerSelection(this, ${item.questionNumber - 1})">
+                                        ${item.data.options[optionKey]}
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                } else if (item.type === 'game') {
+                    contentHTML += `
+                        <div class="content-block game-block" id="block-${index}">
+                            <h2>Decifre o Algoritmo Cósmico!</h2>
+                            <p id="game-info">Observe a sequência de sinais. Sua memória e lógica serão testadas.</p>
+                            <div class="game-sequence" id="game-sequence-${index}"></div>
+                            <div class="game-buttons" id="game-buttons-${index}"></div>
+                        </div>`;
+                }
+            });
+            contentContainer.innerHTML = contentHTML;
+        }
+
+        function handleAnswerSelection(radioElement, questionIndex) {
+            userAnswers[questionIndex + 1] = radioElement.value;
+            
+            const labels = radioElement.closest('.options').querySelectorAll('label');
+            labels.forEach(label => label.classList.remove('selected'));
+            radioElement.parentElement.classList.add('selected');
+
+            setTimeout(() => {
+                currentItemIndex++;
+                if (currentItemIndex < contentItems.length) {
+                    showContent(currentItemIndex);
+                } else {
+                    calculateResults();
+                }
+            }, 350);
+        }
+
+        function showContent(index) {
+            const allBlocks = document.querySelectorAll('.content-block');
+            allBlocks.forEach((block, i) => {
+                block.classList.remove('active', 'past', 'future');
+                if (i < index) {
+                    block.classList.add('past');
+                } else if (i === index) {
+                    block.classList.add('active');
+                } else {
+                    block.classList.add('future');
+                }
+            });
+
+            const currentItem = contentItems[index];
+            if (currentItem.type === 'game') {
+                gameBlockIndex = index;
+                initGame();
+            }
+
+            const answeredQuestionsCount = Object.keys(userAnswers).length;
+            document.getElementById('progress-bar').style.width = `${(answeredQuestionsCount / questions.length) * 100}%`;
+            prevBtn.disabled = index === 0;
+        }
+
+        function goToPreviousContent() {
+            if (currentItemIndex > 0) {
+                currentItemIndex--;
+                showContent(currentItemIndex);
+            }
+        }
+        
+        function calculateResults() {
+            document.getElementById('progress-bar').style.width = '100%';
+            
+            const scores = { "Administração": 0, "Desenvolvimento de Sistemas": 0, "Serviços Jurídicos": 0, "Comércio Exterior": 0, "Cuidador de Idoso": 0, "Marketing": 0, "Informática Para Internet": 0, "Logística": 0, "Segurança do Trabalho": 0, "Recursos Humanos": 0 };
+            for (const qNum in userAnswers) {
+                const answer = userAnswers[qNum];
+                if (pointMapping[qNum] && pointMapping[qNum][answer]) {
+                    pointMapping[qNum][answer].forEach(course => scores[course]++);
+                }
+            }
+
+            const results = [];
+            for (const course in scores) {
+                const percentage = Math.round((scores[course] / maxPoints[course]) * 100);
+                results.push({ course, percentage });
+            }
+
+            results.sort((a, b) => b.percentage - a.percentage);
+            displayResults(results);
+        }
+
+        function displayResults(results) {
+            testArea.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            resultsList.innerHTML = '';
+            results.forEach(result => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `<strong>${result.course}:</strong> ${result.percentage}%`;
+                resultsList.appendChild(listItem);
+            });
+            
+            const listItems = resultsList.querySelectorAll('li');
+            listItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 100);
+            });
+        }
+
+        // --- Funções do Jogo (Decifrador de Algoritmos) ---
+        function initGame() {
+            isGameComplete = false;
+            gameSequence = [];
+            playerSequence = [];
+            isPlayerTurn = false;
+            
+            const difficulty = Math.floor(Object.keys(userAnswers).length / 5) + 3; // Começa com 3 ícones
+            for (let i = 0; i < difficulty; i++) {
+                gameSequence.push(Math.floor(Math.random() * gameIcons.length));
+            }
+            
+            const gameSequenceContainer = document.getElementById(`game-sequence-${gameBlockIndex}`);
+            const gameButtonsContainer = document.getElementById(`game-buttons-${gameBlockIndex}`);
+            const gameInfo = document.getElementById('game-info');
+            
+            gameSequenceContainer.innerHTML = gameSequence.map(iconIndex => `<i class="${gameIcons[iconIndex]} game-icon hidden-icon"></i>`).join('');
+            gameButtonsContainer.innerHTML = gameIcons.map((icon, index) => `<button class="game-button" data-icon-index="${index}"><i class="${icon}"></i></button>`).join('');
+
+            // ADICIONA OUVINTES DE EVENTOS AQUI!
+            const buttons = gameButtonsContainer.querySelectorAll('.game-button');
+            buttons.forEach(button => button.addEventListener('click', () => handlePlayerClick(button)));
+
+            gameInfo.textContent = 'Decifre o Algoritmo Cósmico!';
+            
+            setTimeout(() => {
+                gameInfo.textContent = 'Observando a sequência...';
+                playSequence();
+            }, 1000);
+        }
+
+        function playSequence() {
+            let i = 0;
+            const icons = document.getElementById(`game-sequence-${gameBlockIndex}`).querySelectorAll('.game-icon');
+            const interval = setInterval(() => {
+                if (i > 0) {
+                    icons[gameSequence[i-1]].classList.remove('active-pulse');
+                    icons[gameSequence[i-1]].classList.add('hidden-icon');
+                }
+                if (i >= gameSequence.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('game-info').textContent = 'Agora, é a sua vez! Recrie a sequência:';
+                        isPlayerTurn = true;
+                    }, 1000);
+                    return;
+                }
+                icons[gameSequence[i]].classList.remove('hidden-icon');
+                icons[gameSequence[i]].classList.add('active-pulse');
+                i++;
+            }, 1000);
+        }
+
+        function handlePlayerClick(clickedButton) {
+            if (!isPlayerTurn || isGameComplete) return;
+
+            const iconIndex = parseInt(clickedButton.getAttribute('data-icon-index'));
+            playerSequence.push(iconIndex);
+
+            const isCorrect = playerSequence[playerSequence.length - 1] === gameSequence[playerSequence.length - 1];
+
+            if (isCorrect) {
+                clickedButton.classList.add('correct');
+                setTimeout(() => clickedButton.classList.remove('correct'), 200);
+                
+                if (playerSequence.length === gameSequence.length) {
+                    isPlayerTurn = false;
+                    isGameComplete = true;
+                    document.getElementById('game-info').textContent = 'Algoritmo Decifrado! Sequência correta!';
+                    setTimeout(advanceFromGame, 1000);
+                }
+            } else {
+                isPlayerTurn = false;
+                clickedButton.classList.add('wrong');
+                setTimeout(() => {
+                    clickedButton.classList.remove('wrong');
+                    document.getElementById('game-info').innerHTML = 'Algoritmo Incorreto! <br> Tente decifrar novamente.';
+                    setTimeout(initGame, 1500);
+                }, 500);
+            }
+        }
+
+        function advanceFromGame() {
+            currentItemIndex++;
+            if (currentItemIndex < contentItems.length) {
+                showContent(currentItemIndex);
+            } else {
+                calculateResults();
+            }
+        }
+        
+        // --- INICIALIZAÇÃO ---
+        document.addEventListener('DOMContentLoaded', () => {
+            startBtn.addEventListener('click', () => {
+                startMenu.classList.add('hidden');
+                testArea.classList.remove('hidden');
+                generateContent();
+                renderContent();
+                showContent(currentItemIndex);
+            });
+
+            prevBtn.addEventListener('click', goToPreviousContent);
+        });
+    </script>
+</body>
+</html>
