@@ -9,15 +9,15 @@
     <style>
         /* Estilos Gerais */
         :root {
-            --primary-color: #00C0A3; /* Verde Água Principal */
-            --secondary-color: #176E5B; /* Verde Escuro de Destaque */
-            --background-dark: #0F1A28; /* Azul Escuro Fundo */
-            --background-light: #1A273A; /* Azul Escuro Fundo Claro */
-            --text-color: #E2E8F0; /* Cinza Claro para o Texto */
-            --highlight-color: #5EEAD4; /* Azul Claro para Destaques */
+            --primary-color: #00C0A3;
+            --secondary-color: #176E5B;
+            --background-dark: #0F1A28;
+            --background-light: #1A273A;
+            --text-color: #E2E8F0;
+            --highlight-color: #5EEAD4;
             --box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-            --selected-bg: #1A273A; /* Fundo de seleção */
-            --selected-border: #00C0A3; /* Borda de seleção */
+            --selected-bg: #1A273A;
+            --selected-border: #00C0A3;
         }
 
         body {
@@ -33,11 +33,11 @@
             box-sizing: border-box;
             background: linear-gradient(180deg, var(--background-dark) 0%, #0D141F 100%);
             overflow: hidden;
-            /* Personaliza o cursor do mouse */
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23FFFFFF" d="M10,0L10,20 M0,10L20,10 M5,5L15,15 M5,15L15,5" stroke="%235EEAD4" stroke-width="1.5"/></svg>'), auto;
+            /* Cursor de Foguete */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%235EEAD4" d="M16 0l-5 13.5L0 15.5l10.5 2.5L13.5 32l2.5-10.5L32 18.5l-13.5-5z" transform="rotate(45 16 16)" filter="drop-shadow(0 0 5px rgba(94, 234, 212, 0.8))"/></svg>'), auto;
         }
 
-        /* Criando as estrelas */
+        /* Animações de Fundo */
         .stars, .twinkling, .clouds {
             position: absolute;
             top: 0;
@@ -609,7 +609,7 @@
             playerSequence = [];
             isPlayerTurn = false;
             
-            const difficulty = Math.floor(Object.keys(userAnswers).length / 5) + 3; // Começa com 3 ícones
+            const difficulty = Math.floor(Object.keys(userAnswers).length / 5) + 3;
             for (let i = 0; i < difficulty; i++) {
                 gameSequence.push(Math.floor(Math.random() * gameIcons.length));
             }
@@ -621,7 +621,6 @@
             gameSequenceContainer.innerHTML = gameSequence.map(iconIndex => `<i class="${gameIcons[iconIndex]} game-icon hidden-icon"></i>`).join('');
             gameButtonsContainer.innerHTML = gameIcons.map((icon, index) => `<button class="game-button" data-icon-index="${index}"><i class="${icon}"></i></button>`).join('');
 
-            // ADICIONA OUVINTES DE EVENTOS AQUI!
             const buttons = gameButtonsContainer.querySelectorAll('.game-button');
             buttons.forEach(button => button.addEventListener('click', () => handlePlayerClick(button)));
 
