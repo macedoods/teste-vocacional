@@ -255,77 +255,6 @@
         }
         #results-container li strong { color: var(--primary-color); }
 
-        /* Estilos do novo Jogo "Decifrador de Algoritmos" */
-        .game-block {
-            text-align: center;
-            min-height: 250px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .game-sequence {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            height: 80px;
-            margin-bottom: 20px;
-        }
-
-        .game-icon {
-            font-size: 2.5em;
-            color: var(--primary-color);
-            transition: opacity 0.3s ease-in-out;
-            transform: scale(1);
-            animation: pulse 1s infinite alternate;
-        }
-        
-        .game-icon.active-pulse {
-            animation: pulse 1s infinite alternate;
-        }
-
-        .game-icon.hidden-icon {
-            opacity: 0;
-            animation: none;
-        }
-
-        .game-buttons {
-            display: flex;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .game-button {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: 3px solid var(--secondary-color);
-            background-color: var(--background-light);
-            color: var(--text-color);
-            font-size: 1.8em;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .game-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .game-button.correct {
-            border-color: var(--highlight-color);
-            box-shadow: 0 0 20px 10px var(--highlight-color);
-        }
-        .game-button.wrong {
-            border-color: #EF4444;
-            box-shadow: 0 0 20px 10px #EF4444;
-        }
-        
         /* Estilos do Menu Inicial */
         #start-menu {
             text-align: center;
@@ -358,11 +287,6 @@
             transform: translateY(2px);
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.8; }
-            100% { transform: scale(1.2); opacity: 1; }
-        }
-
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -388,7 +312,7 @@
         
         <div id="start-menu">
             <h1>Bem-vindo(a) ao FETEC</h1>
-            <p>Descubra seu perfil profissional respondendo a algumas perguntas e superando um desafio!</p>
+            <p>Descubra seu perfil profissional respondendo a algumas perguntas.</p>
             <button id="start-btn" class="start-btn button">Iniciar Teste</button>
         </div>
         
@@ -448,13 +372,6 @@
         const userAnswers = {};
         const pointMapping = { 1: {'a': ['Administração'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Recursos Humanos', 'Marketing'], 'd': ['Serviços Jurídicos', 'Segurança do Trabalho']}, 2: {'a': ['Logística'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Marketing'], 'd': ['Segurança do Trabalho']}, 3: {'a': ['Logística', 'Administração'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Recursos Humanos'], 'd': ['Serviços Jurídicos']}, 4: {'a': ['Comércio Exterior'], 'b': ['Serviços Jurídicos'], 'c': ['Comércio Exterior', 'Marketing'], 'd': ['Logística']}, 5: {'a': ['Administração'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Cuidador de Idoso'], 'd': ['Marketing']}, 6: {'a': ['Desenvolvimento de Sistemas'], 'b': ['Segurança do Trabalho'], 'c': ['Marketing', 'Recursos Humanos'], 'd': ['Serviços Jurídicos']}, 7: {'a': ['Serviços Jurídicos', 'Segurança do Trabalho'], 'b': ['Cuidador de Idoso', 'Recursos Humanos'], 'c': ['Marketing'], 'd': ['Logística', 'Administração']}, 8: {'a': ['Informática Para Internet'], 'b': ['Serviços Jurídicos'], 'c': ['Administração'], 'd': ['Cuidador de Idoso']}, 9: {'a': ['Administração'], 'b': ['Recursos Humanos', 'Cuidador de Idoso'], 'c': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'd': ['Logística']}, 10: {'a': ['Recursos Humanos'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Administração'], 'd': ['Serviços Jurídicos']}, 11: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Comércio Exterior', 'Administração'], 'c': ['Recursos Humanos', 'Marketing'], 'd': ['Serviços Jurídicos', 'Segurança do Trabalho']}, 12: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Logística', 'Administração'], 'c': ['Cuidador de Idoso'], 'd': ['Marketing']}, 13: {'a': ['Recursos Humanos'], 'b': ['Logística'], 'c': ['Marketing'], 'd': ['Serviços Jurídicos']}, 14: {'a': ['Comércio Exterior'], 'b': ['Segurança do Trabalho'], 'c': ['Desenvolvimento de Sistemas'], 'd': ['Cuidador de Idoso']}, 15: {'a': ['Marketing'], 'b': ['Logística'], 'c': ['Serviços Jurídicos'], 'd': []}, 16: {'a': ['Cuidador de Idoso', 'Recursos Humanos'], 'b': ['Desenvolvimento de Sistemas'], 'c': ['Administração'], 'd': ['Segurança do Trabalho']}, 17: {'a': ['Marketing'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Administração', 'Logística'], 'd': ['Segurança do Trabalho', 'Recursos Humanos']}, 18: {'a': ['Administração', 'Logística'], 'b': ['Cuidador de Idoso'], 'c': ['Serviços Jurídicos'], 'd': ['Marketing']}, 19: {'a': ['Serviços Jurídicos'], 'b': ['Recursos Humanos', 'Cuidador de Idoso'], 'c': ['Logística'], 'd': ['Informática Para Internet']}, 20: {'a': ['Comércio Exterior'], 'b': ['Segurança do Trabalho'], 'c': ['Cuidador de Idoso'], 'd': ['Serviços Jurídicos', 'Informática Para Internet']}, 21: {'a': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'b': ['Administração', 'Comércio Exterior'], 'c': ['Cuidador de Idoso'], 'd': ['Recursos Humanos']}, 22: {'a': ['Comércio Exterior'], 'b': ['Recursos Humanos'], 'c': ['Segurança do Trabalho'], 'd': ['Administração']}, 23: {'a': ['Desenvolvimento de Sistemas'], 'b': ['Cuidador de Idoso', 'Recursos Humanos'], 'c': ['Serviços Jurídicos'], 'd': ['Administração', 'Comércio Exterior']}, 24: {'a': ['Marketing'], 'b': ['Logística'], 'c': ['Administração'], 'd': []}, 25: {'a': ['Serviços Jurídicos', 'Segurança do Trabalho'], 'b': ['Desenvolvimento de Sistemas', 'Informática Para Internet'], 'c': ['Recursos Humanos', 'Comércio Exterior'], 'd': ['Marketing']} };
         const maxPoints = { "Administração": 12, "Desenvolvimento de Sistemas": 11, "Serviços Jurídicos": 12, "Comércio Exterior": 8, "Cuidador de Idoso": 9, "Marketing": 11, "Informática Para Internet": 9, "Logística": 9, "Segurança do Trabalho": 9, "Recursos Humanos": 11 };
-
-        // Variáveis do Jogo
-        let gameSequence = [];
-        let playerSequence = [];
-        let isPlayerTurn = false;
-        let isGameComplete = false;
-        let gameBlockIndex = -1;
         
         const contentContainer = document.getElementById('content-container');
         const startMenu = document.getElementById('start-menu');
@@ -463,7 +380,6 @@
         const testArea = document.getElementById('test-area');
         const resultsContainer = document.getElementById('results-container');
         const resultsList = document.getElementById('results-list');
-        const gameIcons = ['fa-solid fa-satellite', 'fa-solid fa-earth-americas', 'fa-solid fa-meteor', 'fa-solid fa-bolt', 'fa-solid fa-star'];
 
         // --- Funções Principais do Teste ---
         function generateContent() {
@@ -476,12 +392,6 @@
                     questionNumber: questionNumber
                 });
                 questionNumber++;
-                if (i < questions.length - 1 && (i + 1) % 5 === 0) {
-                    contentItems.push({
-                        type: 'game',
-                        index: i
-                    });
-                }
             }
         }
 
@@ -500,14 +410,6 @@
                                     </label>
                                 `).join('')}
                             </div>
-                        </div>`;
-                } else if (item.type === 'game') {
-                    contentHTML += `
-                        <div class="content-block game-block" id="block-${index}">
-                            <h2>Decifre o Algoritmo Cósmico!</h2>
-                            <p id="game-info">Observe a sequência de sinais. Sua memória e lógica serão testadas.</p>
-                            <div class="game-sequence" id="game-sequence-${index}"></div>
-                            <div class="game-buttons" id="game-buttons-${index}"></div>
                         </div>`;
                 }
             });
@@ -544,12 +446,6 @@
                 }
             });
 
-            const currentItem = contentItems[index];
-            if (currentItem.type === 'game') {
-                gameBlockIndex = index;
-                initGame();
-            }
-
             const answeredQuestionsCount = Object.keys(userAnswers).length;
             document.getElementById('progress-bar').style.width = `${(answeredQuestionsCount / questions.length) * 100}%`;
             prevBtn.disabled = index === 0;
@@ -580,130 +476,31 @@
             }
 
             results.sort((a, b) => b.percentage - a.percentage);
-            displayResults(results);
-        }
 
-        function displayResults(results) {
-            testArea.classList.add('hidden');
-            resultsContainer.classList.remove('hidden');
-            
             resultsList.innerHTML = '';
-            results.forEach(result => {
+            results.forEach((result, index) => {
                 const listItem = document.createElement('li');
-                listItem.innerHTML = `<strong>${result.course}:</strong> ${result.percentage}%`;
+                listItem.innerHTML = `<strong>${result.course}</strong>: ${result.percentage}%`;
                 resultsList.appendChild(listItem);
+                setTimeout(() => listItem.classList.add('visible'), index * 100);
             });
-            
-            const listItems = resultsList.querySelectorAll('li');
-            listItems.forEach((item, index) => {
-                setTimeout(() => {
-                    item.classList.add('visible');
-                }, index * 100);
-            });
-        }
 
-        // --- Funções do Jogo (Decifrador de Algoritmos) ---
-        function initGame() {
-            isGameComplete = false;
-            gameSequence = [];
-            playerSequence = [];
-            isPlayerTurn = false;
-            
-            const difficulty = Math.floor(Object.keys(userAnswers).length / 5) + 3;
-            for (let i = 0; i < difficulty; i++) {
-                gameSequence.push(Math.floor(Math.random() * gameIcons.length));
-            }
-            
-            const gameSequenceContainer = document.getElementById(`game-sequence-${gameBlockIndex}`);
-            const gameButtonsContainer = document.getElementById(`game-buttons-${gameBlockIndex}`);
-            const gameInfo = document.getElementById('game-info');
-            
-            gameSequenceContainer.innerHTML = gameSequence.map(iconIndex => `<i class="${gameIcons[iconIndex]} game-icon hidden-icon"></i>`).join('');
-            gameButtonsContainer.innerHTML = gameIcons.map((icon, index) => `<button class="game-button" data-icon-index="${index}"><i class="${icon}"></i></button>`).join('');
-
-            const buttons = gameButtonsContainer.querySelectorAll('.game-button');
-            buttons.forEach(button => button.addEventListener('click', () => handlePlayerClick(button)));
-
-            gameInfo.textContent = 'Decifre o Algoritmo Cósmico!';
-            
             setTimeout(() => {
-                gameInfo.textContent = 'Observando a sequência...';
-                playSequence();
+                testArea.classList.add('hidden');
+                resultsContainer.classList.remove('hidden');
             }, 1000);
         }
 
-        function playSequence() {
-            let i = 0;
-            const icons = document.getElementById(`game-sequence-${gameBlockIndex}`).querySelectorAll('.game-icon');
-            const interval = setInterval(() => {
-                if (i > 0) {
-                    icons[gameSequence[i-1]].classList.remove('active-pulse');
-                    icons[gameSequence[i-1]].classList.add('hidden-icon');
-                }
-                if (i >= gameSequence.length) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        document.getElementById('game-info').textContent = 'Agora, é a sua vez! Recrie a sequência:';
-                        isPlayerTurn = true;
-                    }, 1000);
-                    return;
-                }
-                icons[gameSequence[i]].classList.remove('hidden-icon');
-                icons[gameSequence[i]].classList.add('active-pulse');
-                i++;
-            }, 1000);
-        }
-
-        function handlePlayerClick(clickedButton) {
-            if (!isPlayerTurn || isGameComplete) return;
-
-            const iconIndex = parseInt(clickedButton.getAttribute('data-icon-index'));
-            playerSequence.push(iconIndex);
-
-            const isCorrect = playerSequence[playerSequence.length - 1] === gameSequence[playerSequence.length - 1];
-
-            if (isCorrect) {
-                clickedButton.classList.add('correct');
-                setTimeout(() => clickedButton.classList.remove('correct'), 200);
-                
-                if (playerSequence.length === gameSequence.length) {
-                    isPlayerTurn = false;
-                    isGameComplete = true;
-                    document.getElementById('game-info').textContent = 'Algoritmo Decifrado! Sequência correta!';
-                    setTimeout(advanceFromGame, 1000);
-                }
-            } else {
-                isPlayerTurn = false;
-                clickedButton.classList.add('wrong');
-                setTimeout(() => {
-                    clickedButton.classList.remove('wrong');
-                    document.getElementById('game-info').innerHTML = 'Algoritmo Incorreto! <br> Tente decifrar novamente.';
-                    setTimeout(initGame, 1500);
-                }, 500);
-            }
-        }
-
-        function advanceFromGame() {
-            currentItemIndex++;
-            if (currentItemIndex < contentItems.length) {
-                showContent(currentItemIndex);
-            } else {
-                calculateResults();
-            }
-        }
-        
-        // --- INICIALIZAÇÃO ---
-        document.addEventListener('DOMContentLoaded', () => {
-            startBtn.addEventListener('click', () => {
-                startMenu.classList.add('hidden');
-                testArea.classList.remove('hidden');
-                generateContent();
-                renderContent();
-                showContent(currentItemIndex);
-            });
-
-            prevBtn.addEventListener('click', goToPreviousContent);
+        // --- Eventos e Início ---
+        startBtn.addEventListener('click', () => {
+            startMenu.classList.add('hidden');
+            testArea.classList.remove('hidden');
+            generateContent();
+            renderContent();
+            showContent(0);
         });
+
+        prevBtn.addEventListener('click', goToPreviousContent);
     </script>
 </body>
 </html>
